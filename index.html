@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaGVT Survey Signup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='circuit' x='0' y='0' width='100' height='100' patternUnits='userSpaceOnUse'%3E%3Cpath d='M10 10h20v20h-20z M40 10h20v20h-20z M10 40h20v20h-20z M40 40h20v20h-20z' stroke='%237d7d7d' stroke-width='1' fill='none'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%237d7d7d'/%3E%3Ccircle cx='50' cy='20' r='3' fill='%237d7d7d'/%3E%3Ccircle cx='20' cy='50' r='3' fill='%237d7d7d'/%3E%3Ccircle cx='50' cy='50' r='3' fill='%237d7d7d'/%3E%3Cpath d='M20 20h30 M20 50h30 M20 20v30 M50 20v30' stroke='%237d7d7d' stroke-width='1' fill='none'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23circuit)'/%3E%3C/svg%3E");
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            color: #7d7d7d;
+            text-shadow: 0 0 10px rgba(125,125,125,0.4);
+            cursor: pointer;
+            margin-bottom: 60px;
+            padding-top: 40px;
+        }
+
+        .logo .gvt {
+            font-weight: 600;
+            color: #1e90ff;
+            text-shadow: 0 0 10px rgba(30,144,255,0.4);
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(30, 144, 255, 0.1);
+            border: 1px solid rgba(30, 144, 255, 0.1);
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #1e90ff;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #7d7d7d;
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        label .optional {
+            color: #7d7d7d;
+            font-weight: 300;
+            font-size: 12px;
+        }
+
+        label .required {
+            color: #1e90ff;
+            font-weight: 300;
+            font-size: 12px;
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+            width: 100%;
+            padding: 14px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus {
+            outline: none;
+            border-color: #1e90ff;
+            box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: #1e90ff;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 400;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            background: #1e90ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 32px;
+        }
+
+        .submit-btn:hover {
+            background: #1c7fd4;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(30, 144, 255, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            background: #7d7d7d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .success-message.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            border-radius: 50%;
+            background: #1e90ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-icon svg {
+            width: 48px;
+            height: 48px;
+            stroke: #ffffff;
+            stroke-width: 3;
+            fill: none;
+        }
+
+        .success-message h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #1e90ff;
+            margin-bottom: 12px;
+        }
+
+        .success-message p {
+            font-size: 16px;
+            color: #7d7d7d;
+            font-weight: 300;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 12px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            .logo {
+                font-size: 2rem;
+                margin-bottom: 40px;
+                padding-top: 20px;
+            }
+
+            .form-container {
+                padding: 28px 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            Aqua<span class="gvt">GVT</span>
+        </div>
+
+        <div class="form-container">
+            <form id="surveyForm">
+                <h1>Join Our Mailing List</h1>
+                <p class="subtitle">Sign up to receive SMS notifications from AquaGVT</p>
+
+                <div class="form-group">
+                    <label for="name">
+                        Name <span class="optional">(optional)</span>
+                    </label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">
+                        Phone Number <span class="required">*</span>
+                    </label>
+                    <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567" required>
+                    <div class="error-message" id="phoneError">Please enter a valid phone number</div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="consent" name="consent" required>
+                        <label for="consent">
+                            I consent to receive SMS messages from AquaGVT. Message and data rates may apply.
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Sign Up for Texts</button>
+            </form>
+
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">
+                    <svg viewBox="0 0 24 24">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <h2>Thank You!</h2>
+                <p>You've been successfully signed up. We'll send you an SMS when the survey is ready.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const phoneInput = document.getElementById('phone');
+        const form = document.getElementById('surveyForm');
+        const successMessage = document.getElementById('successMessage');
+        const phoneError = document.getElementById('phoneError');
+
+        // Auto-format phone number
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+
+            if (value.length > 10) {
+                value = value.slice(0, 10);
+            }
+
+            let formatted = '';
+            if (value.length > 0) {
+                formatted = '(' + value.substring(0, 3);
+                if (value.length >= 3) {
+                    formatted += ') ' + value.substring(3, 6);
+                }
+                if (value.length >= 6) {
+                    formatted += '-' + value.substring(6, 10);
+                }
+            }
+
+            e.target.value = formatted;
+
+            // Hide error when user starts typing
+            if (phoneError.classList.contains('active')) {
+                phoneError.classList.remove('active');
+            }
+        });
+
+        // Validate phone number
+        function isValidPhone(phone) {
+            const digits = phone.replace(/\D/g, '');
+            return digits.length === 10;
+        }
+
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const phone = phoneInput.value;
+
+            if (!isValidPhone(phone)) {
+                phoneError.classList.add('active');
+                phoneInput.focus();
+                return;
+            }
+
+            // Here you would normally send the data to your backend
+            // For now, we'll just show the success message
+
+            // Hide form and show success message
+            form.style.display = 'none';
+            successMessage.classList.add('active');
+
+            // Optional: Log the form data (remove in production)
+            console.log({
+                name: document.getElementById('name').value,
+                phone: phone,
+                consent: document.getElementById('consent').checked
+            });
+        });
+    </script>
+</body>
+</html>
